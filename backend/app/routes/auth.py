@@ -29,7 +29,13 @@ async def register(user: UserCreate):
             detail="Password must be at least 8 characters"
         )
 
-    hashed_password = hash_password(user.password)
+    if len(user.password) > 72:
+        raise HTTPException(
+            status_code=400,
+            detail="Password cannot exceed 72 characters"
+        )
+
+    hashed_password = hash_password(user.password[:72])
 
     await db.users.insert_one({
         "username": user.username,

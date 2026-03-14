@@ -4,7 +4,7 @@ import axios from "axios";
 
 import LoginForm from "./pages/LoginForm";
 import Dashboard from "./pages/Dashboard";
-import Scandetails from "./pages/Scandetails";
+import Scandetails from "./pages/ScanDetails";
 
 // Vite env variable
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
